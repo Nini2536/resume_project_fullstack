@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top, #1e293b, #020617);
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    color:#38bdf8;
+}
+
+/* MAIN */
+.container{
+    padding:40px 60px;
+}
+
+/* TEMPLATE GRID */
+.templates{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-bottom:50px;
+}
+
+.template{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.4s;
+    border:2px solid transparent;
+}
+
+.template:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 40px rgba(56,189,248,0.3);
+}
+
+.template.active{
+    border:2px solid #38bdf8;
+}
+
+.preview{
+    height:160px;
+    background:#1e293b;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+/* FORM */
+.form{
+    display:none;
+    margin-bottom:50px;
+}
+
+.form input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+}
+
+/* UPLOAD */
+.upload{
+    border:2px dashed #38bdf8;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    color:#cbd5f5;
+    margin-top:20px;
+}
+
+/* BUTTON */
+button{
+    padding:14px 40px;
+    background:#38bdf8;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resume Intelligence</h2>
+    <div>Resume Builder</div>
+</header>
+
+<div class="container">
+
+    <!-- TEMPLATE SELECTION -->
+    <h3>Select Resume Template</h3>
+    <p style="color:#cbd5f5;margin-bottom:20px;">
+        Choose an ATS-friendly resume template
+    </p>
+
+    <div class="templates">
+        <div class="template" onclick="selectTemplate(this)">
+            <div class="preview"></div>
+            Classic Template
+        </div>
+
+        <div class="template" onclick="selectTemplate(this)">
+            <div class="preview"></div>
+            Professional Template
+        </div>
+
+        <div class="template" onclick="selectTemplate(this)">
+            <div class="preview"></div>
+            Modern Template
+        </div>
+    </div>
+
+    <!-- BUILD FORM -->
+    <div class="form" id="form">
+        <h3>Build Your Resume</h3>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Skills">
+        <input type="text" placeholder="Projects">
+        <input type="text" placeholder="Experience">
+
+        <button onclick="location.href='ats.html'">
+            Build & Analyze Resume →
+        </button>
+    </div>
+
+    <!-- UPLOAD -->
+    <h3>Or Upload Existing Resume</h3>
+
+    <div class="upload">
+        Drag & Drop Resume Here<br>
+        or Click to Upload
+    </div>
+
+    <button onclick="location.href='ats.html'" style="margin-top:20px;">
+        Upload & Analyze →
+    </button>
+
+</div>
+
+<script>
+function selectTemplate(card){
+    document.querySelectorAll('.template').forEach(t => t.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById("form").style.display = "block";
+}
+</script>
+
+</body>
+</html>

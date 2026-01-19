@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top, #1e293b, #020617);
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    color:#38bdf8;
+}
+
+/* MAIN */
+.container{
+    padding:40px 60px;
+}
+
+/* WELCOME */
+.welcome{
+    margin-bottom:40px;
+}
+
+.welcome h1{
+    font-size:32px;
+}
+
+.welcome span{
+    color:#38bdf8;
+}
+
+/* STATUS */
+.status{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(56,189,248,0.2);
+}
+
+.stat-card h2{
+    color:#38bdf8;
+    font-size:28px;
+}
+
+/* MODULE GRID */
+.modules{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.module{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:30px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 40px rgba(56,189,248,0.2);
+}
+
+.module:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 60px rgba(56,189,248,0.4);
+}
+
+.module h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.module p{
+    color:#e0e7ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resume Intelligence</h2>
+    <div>Dashboard</div>
+</header>
+
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+        <h1>Welcome, <span>User</span></h1>
+        <p style="color:#cbd5f5;">
+            Track your resume performance and career readiness
+        </p>
+    </div>
+
+    <!-- STATUS -->
+    <div class="status">
+        <div class="stat-card">
+            <h2>78%</h2>
+            <p>ATS Score</p>
+        </div>
+        <div class="stat-card">
+            <h2>62%</h2>
+            <p>Interview Readiness</p>
+        </div>
+        <div class="stat-card">
+            <h2>4</h2>
+            <p>Resume Versions</p>
+        </div>
+        <div class="stat-card">
+            <h2>3 Weeks</h2>
+            <p>Learning Plan</p>
+        </div>
+    </div>
+
+    <!-- MODULES -->
+    <div class="modules">
+
+        <div class="module" onclick="location.href='builder.html'">
+            <h3>Resume Builder</h3>
+            <p>Create or upload your resume</p>
+        </div>
+
+        <div class="module" onclick="location.href='ats.html'">
+            <h3>ATS Analysis</h3>
+            <p>Check ATS compatibility score</p>
+        </div>
+
+        <div class="module" onclick="location.href='insights.html'">
+            <h3>Resume Insights</h3>
+            <p>Understand rejection reasons</p>
+        </div>
+
+        <div class="module" onclick="location.href='interview.html'">
+            <h3>Interview Readiness</h3>
+            <p>Evaluate interview preparedness</p>
+        </div>
+
+        <div class="module" onclick="location.href='roadmap.html'">
+            <h3>Learning Roadmap</h3>
+            <p>Personalized skill improvement plan</p>
+        </div>
+
+        <div class="module" onclick="location.href='evolution.html'">
+            <h3>Resume Evolution</h3>
+            <p>Track resume improvement history</p>
+        </div>
+
+        <div class="module" onclick="location.href='feedback.html'">
+            <h3>Feedback</h3>
+            <p>Share your experience</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

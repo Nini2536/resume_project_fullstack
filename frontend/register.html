@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top, #1e293b, #020617);
+    color:white;
+}
+
+/* CARD */
+.auth-box{
+    width:400px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 0 50px rgba(56,189,248,0.25);
+}
+
+/* TITLE */
+.auth-box h2{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:30px;
+}
+
+.tabs span{
+    cursor:pointer;
+    padding-bottom:8px;
+    font-weight:600;
+    color:#cbd5f5;
+}
+
+.tabs span.active{
+    color:#38bdf8;
+    border-bottom:2px solid #38bdf8;
+}
+
+/* FORM */
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:#38bdf8;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:scale(1.03);
+}
+
+/* FOOTER */
+.note{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+    color:#cbd5f5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-box">
+
+    <h2>Resume Intelligence</h2>
+
+    <div class="tabs">
+        <span class="active" onclick="showLogin()">Login</span>
+        <span onclick="showRegister()">Register</span>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form active" id="loginForm">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button onclick="location.href='dashboard.html'">
+            Login
+        </button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form" id="registerForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button onclick="showLogin()">
+            Register
+        </button>
+    </div>
+
+
+</div>
+
+<script>
+function showLogin(){
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("registerForm").classList.remove("active");
+    document.querySelectorAll(".tabs span")[0].classList.add("active");
+    document.querySelectorAll(".tabs span")[1].classList.remove("active");
+}
+
+function showRegister(){
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("loginForm").classList.remove("active");
+    document.querySelectorAll(".tabs span")[1].classList.add("active");
+    document.querySelectorAll(".tabs span")[0].classList.remove("active");
+}
+</script>
+
+</body>
+</html>

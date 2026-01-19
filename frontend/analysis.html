@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ATS Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top, #1e293b, #020617);
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    color:#38bdf8;
+}
+
+/* MAIN */
+.container{
+    padding:40px 60px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 0 40px rgba(56,189,248,0.2);
+}
+
+/* ATS PIE */
+.pie{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+    font-weight:700;
+    background:#1e293b;
+}
+
+/* BAR */
+.metric{
+    margin-bottom:20px;
+}
+
+.bar{
+    height:10px;
+    background:#1e293b;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    width:0;
+    background:#38bdf8;
+    transition:2s;
+}
+
+/* STATUS */
+.status{
+    margin-top:15px;
+    font-size:15px;
+    color:#e0e7ff;
+}
+
+.ok{color:#22c55e;}
+.warn{color:#facc15;}
+.bad{color:#ef4444;}
+
+/* BUTTON */
+button{
+    margin-top:30px;
+    padding:14px 40px;
+    background:#38bdf8;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resume Intelligence</h2>
+    <div>ATS Analysis</div>
+</header>
+
+<div class="container">
+
+    <div class="grid">
+
+        <!-- ATS SCORE -->
+        <div class="card" style="text-align:center;">
+            <h3>ATS Compatibility Score</h3>
+            <div class="pie" id="pie">78%</div>
+            <p style="margin-top:15px;color:#cbd5f5;">
+                Resume parsing & keyword evaluation result
+            </p>
+        </div>
+
+        <!-- METRICS -->
+        <div class="card">
+            <h3>ATS Metrics</h3>
+
+            <div class="metric">
+                Keyword Match
+                <div class="bar"><div class="fill" style="width:75%"></div></div>
+            </div>
+
+            <div class="metric">
+                Formatting Compatibility
+                <div class="bar"><div class="fill" style="width:90%"></div></div>
+            </div>
+
+            <div class="metric">
+                Section Detection
+                <div class="bar"><div class="fill" style="width:85%"></div></div>
+            </div>
+
+            <div class="status ok">✔ Resume is ATS-readable</div>
+            <div class="status warn">⚠ Missing some keywords</div>
+            <div class="status bad">✖ Some projects not relevant</div>
+
+            <button onclick="location.href='insights.html'">
+                View Resume Insights →
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+let score = 78;
+let degree = score * 3.6;
+document.getElementById("pie").style.background =
+    `conic-gradient(#38bdf8 ${degree}deg, #1e293b 0deg)`;
+</script>
+
+</body>
+</html>

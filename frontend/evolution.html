@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Evolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+}
+
+/* HEADER */
+header{
+    padding:20px 40px;
+    background:#020617;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{
+    color:#38bdf8;
+}
+
+/* MAIN */
+.container{
+    padding:40px;
+}
+
+/* SUMMARY */
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:#020617;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #38bdf8;
+}
+
+.card h1{
+    color:#38bdf8;
+    font-size:32px;
+}
+
+/* TIMELINE */
+.timeline{
+    position:relative;
+    margin-top:20px;
+    padding-left:40px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:15px;
+    top:0;
+    width:4px;
+    height:100%;
+    background:#38bdf8;
+}
+
+.version{
+    background:#020617;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+    position:relative;
+    animation:fade 1s ease forwards;
+}
+
+.version::before{
+    content:"";
+    position:absolute;
+    left:-33px;
+    top:30px;
+    width:15px;
+    height:15px;
+    background:#38bdf8;
+    border-radius:50%;
+}
+
+.version h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.progress{
+    margin-top:10px;
+}
+
+.bar{
+    height:10px;
+    background:#1e293b;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    width:0;
+    background:#38bdf8;
+    transition:2s;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Resume Intelligence</h2>
+    <div>Resume Evolution</div>
+</header>
+
+<div class="container">
+
+    <!-- SUMMARY -->
+    <div class="summary">
+        <div class="card">
+            <h1>+36%</h1>
+            <p>ATS Improvement</p>
+        </div>
+        <div class="card">
+            <h1>+28%</h1>
+            <p>Interview Readiness</p>
+        </div>
+        <div class="card">
+            <h1>4</h1>
+            <p>Resume Versions</p>
+        </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+        <div class="version">
+            <h3>Version 1</h3>
+            <p>Initial Resume Upload</p>
+            <div class="progress">
+                ATS Score
+                <div class="bar"><div class="fill" style="width:42%"></div></div>
+            </div>
+        </div>
+
+        <div class="version">
+            <h3>Version 2</h3>
+            <p>Keywords Improved</p>
+            <div class="progress">
+                ATS Score
+                <div class="bar"><div class="fill" style="width:58%"></div></div>
+            </div>
+        </div>
+
+        <div class="version">
+            <h3>Version 3</h3>
+            <p>Projects Updated</p>
+            <div class="progress">
+                ATS Score
+                <div class="bar"><div class="fill" style="width:71%"></div></div>
+            </div>
+        </div>
+
+        <div class="version">
+            <h3>Version 4</h3>
+            <p>Final Optimized Resume</p>
+            <div class="progress">
+                ATS Score
+                <div class="bar"><div class="fill" style="width:78%"></div></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.fill').forEach(bar=>{
+    setTimeout(()=>{
+        bar.style.width = bar.getAttribute("style").split(":")[1];
+    },500);
+});
+</script>
+
+</body>
+</html>
